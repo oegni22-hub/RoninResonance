@@ -11,45 +11,53 @@ public class EnemyController : MonoBehaviour
     private float distanceToAttack;
     [SerializeField] 
     private float speed;
-    //[SerializeField]
-    //private Animator anim;
+    private Animator animator;
     [SerializeField] 
     private bool canAttack = true;
+
+    [SerializeField] 
+    private float attackCoolDown;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        animator = GetComponent<Animator>();
+        canAttack = true;
     }
 
     // Update is called once per frame
     void Update()
     {
-        /*if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Debug.Log(distance);
-        }*/
+        
         distance = Vector3.Distance(player.position, transform.position);
-        if (following && distance >= distanceToAttack)
+        if (following && distance > distanceToAttack)
         {
             transform.LookAt(player);
             rb.linearVelocity = transform.forward * speed;
-        }
-
-        if (distance <= distanceToAttack && canAttack)
+        } /*else if (distance <= distanceToAttack && canAttack)
         {
             canAttack = false;
-            Debug.Log("Empiezo ataque");
+            StartCoroutine(Attack());
+        }*/
+
+
+
+
+
+        if (RythmController.instance.attackWindow == true && canAttack && distance < distanceToAttack)
+        {
             StartCoroutine(Attack());
         }
     }
 
     private IEnumerator Attack()
     {
+        canAttack = false;
         following = false;
         //Animación ataque
-        Debug.Log("ataque");
-        yield return new WaitForSeconds(1);
+        animator.SetTrigger("Attack");
+        yield return new WaitForSeconds(attackCoolDown);
         canAttack = true;
     }
     
@@ -59,3 +67,4 @@ public class EnemyController : MonoBehaviour
         following = true;
     }
 }
+

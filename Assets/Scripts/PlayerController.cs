@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
@@ -6,20 +8,27 @@ public class PlayerController : MonoBehaviour
     private float speed;
     
     private Rigidbody rb;
+    private Animator animator;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        animator = GetComponent<Animator>();
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
-    // Update is called once per frame
     void Update()
     {
         float inputX = Input.GetAxisRaw("Horizontal");
-        float inputZ = Input.GetAxisRaw("Delante");
+        float inputZ = Input.GetAxisRaw("Vertical");
         rb.linearVelocity = new Vector3(inputX, 0,inputZ) * speed;
         //rb.linearVelocity = new Vector3(0,0,inputY) * speed;
         //rb.linearVelocityY = speed *  inputY;
+        
+        if (Input.GetButtonDown("Fire1"))
+        {
+            animator.SetTrigger("Parry");
+        }
     }
+    
 }

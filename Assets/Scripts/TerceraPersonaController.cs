@@ -1,4 +1,4 @@
-using UnityEngine;
+/*using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -81,4 +81,4 @@ public class TerceraPersonaController : MonoBehaviour
         rb.linearVelocity = velocity;
     }
     
-}
+}*/
