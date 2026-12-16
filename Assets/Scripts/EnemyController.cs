@@ -40,10 +40,7 @@ public class EnemyController : MonoBehaviour
             canAttack = false;
             StartCoroutine(Attack());
         }*/
-
-
-
-
+        
 
         if (RythmController.instance.attackWindow == true && canAttack && distance < distanceToAttack)
         {

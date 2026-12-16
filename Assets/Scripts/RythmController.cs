@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class RythmController : MonoBehaviour
 {
@@ -8,7 +9,10 @@ public class RythmController : MonoBehaviour
 
     private SongStates SongState;
     public bool attackWindow = false; 
-    private float tAttack = 0.02f;
+    private float tAttack = 0.08f;
+    private float dNegra = 0.6f;
+
+    [SerializeField] private GameObject proba;
     
     
     void Start()
@@ -27,7 +31,15 @@ public class RythmController : MonoBehaviour
 
     void Update()
     {
-        
+
+        if (attackWindow)
+        {
+            proba.SetActive(true);
+        }
+        else
+        {
+            proba.SetActive(false);
+        }
     }
 
     void ChangeSongState(SongStates newSongState)
@@ -46,29 +58,34 @@ public class RythmController : MonoBehaviour
 
     IEnumerator Parte1()
     {
+        bool first = true;
         for (int i = 0; i < 14; i++)
         {
-            //Espacio entre comienzo de cancion y negra
-            yield return new WaitForSeconds(0.15f - tAttack);
+            //Espacio entre ultima corchera y primera negra solo en bucle
+            if(!first)
+            {
+                yield return new WaitForSeconds(dNegra / 2 - tAttack);
+            }
+            first = false;
             attackWindow = true;
             //Ventana ataque enemy
-            yield return new WaitForSeconds(tAttack*2);
+            yield return new WaitForSeconds(tAttack);
             attackWindow = false;
         
             //Espacio entre negra y segunda corchera
-            yield return new WaitForSeconds(0.225f - tAttack*2);
+            yield return new WaitForSeconds((dNegra + (dNegra/2)) - tAttack);
             attackWindow = true;
             //Ventana ataque
-            yield return new WaitForSeconds(tAttack*2);
+            yield return new WaitForSeconds(tAttack);
             attackWindow = false;
 
             for (int pepe = 0; pepe < 4; pepe++)
             {
                 //Espacio entre corchera y siguiente corchera
-                yield return new WaitForSeconds(0.75f - tAttack*2);
+                yield return new WaitForSeconds((dNegra/2) - tAttack);
                 attackWindow = true;
                 //Ventana ataque
-                yield return new WaitForSeconds(tAttack * 2);
+                yield return new WaitForSeconds(tAttack);
                 attackWindow = false;
             }
         }
