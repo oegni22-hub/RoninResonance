@@ -188,6 +188,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: tParryed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
