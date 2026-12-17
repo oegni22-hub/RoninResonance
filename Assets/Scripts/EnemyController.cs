@@ -8,7 +8,7 @@ public class EnemyController : MonoBehaviour
     private Rigidbody rb;
     private float distance;
     [SerializeField] 
-    private float distanceToAttack;
+    private float distanceToAttackMax, distanceToAttackMin;
     [SerializeField] 
     private float speed;
     private Animator animator;
@@ -17,6 +17,10 @@ public class EnemyController : MonoBehaviour
 
     [SerializeField] 
     private float attackCoolDown;
+
+    [SerializeField] 
+    private float attackDuration;
+    public bool parry;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -31,21 +35,26 @@ public class EnemyController : MonoBehaviour
     {
         
         distance = Vector3.Distance(player.position, transform.position);
-        if (following && distance > distanceToAttack)
+        if (following && distance > distanceToAttackMin)
         {
             transform.LookAt(player);
             rb.linearVelocity = transform.forward * speed;
-        } /*else if (distance <= distanceToAttack && canAttack)
-        {
-            canAttack = false;
-            StartCoroutine(Attack());
-        }*/
+        } 
         
-
-        if (RythmController.instance.attackWindow == true && canAttack && distance < distanceToAttack)
+        if (canAttack && distance < distanceToAttackMax)
         {
-            StartCoroutine(Attack());
+            StartCoroutine(PreAttack());
         }
+    }
+
+    private IEnumerator PreAttack()
+    {
+        animator.SetTrigger("PreAttack");
+        while (RythmController.instance.attackWindow == false)
+        {
+            yield return null;
+        }
+        StartCoroutine(Attack());
     }
 
     private IEnumerator Attack()
@@ -54,7 +63,19 @@ public class EnemyController : MonoBehaviour
         following = false;
         //Animación ataque
         animator.SetTrigger("Attack");
+        for (float i = 0; i < attackDuration; i += Time.deltaTime)
+        {
+            if (parry)
+            {
+                Debug.Log("Dentro Parry");
+                animator.SetBool("Parry", true);
+            }
+            yield return null;
+        }
+        following = true;
         yield return new WaitForSeconds(attackCoolDown);
+        animator.SetBool("Parry", false);
+        parry = false;
         canAttack = true;
     }
     
@@ -63,5 +84,6 @@ public class EnemyController : MonoBehaviour
         player = _player;
         following = true;
     }
+    
 }
 

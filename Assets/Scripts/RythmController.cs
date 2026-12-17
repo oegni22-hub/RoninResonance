@@ -9,11 +9,8 @@ public class RythmController : MonoBehaviour
 
     private SongStates SongState;
     public bool attackWindow = false; 
-    private float tAttack = 0.08f;
+    private float tAttack = 0.06f;
     private float dNegra = 0.6f;
-
-    [SerializeField] private GameObject proba;
-    
     
     void Start()
     {
@@ -32,14 +29,6 @@ public class RythmController : MonoBehaviour
     void Update()
     {
 
-        if (attackWindow)
-        {
-            proba.SetActive(true);
-        }
-        else
-        {
-            proba.SetActive(false);
-        }
     }
 
     void ChangeSongState(SongStates newSongState)
