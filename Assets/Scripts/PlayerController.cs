@@ -15,20 +15,32 @@ public class PlayerController : MonoBehaviour
     private PlayerWeapon  playerWeapon;
     [SerializeField] private float tParryed;
     
+    public Transform cam;
+    
+    public float mouseSensitivity = 0.12f;
+    public float cameraDistance = 5f;
+    public float cameraHeight = 1.6f;
+    
+    private float yaw;
+    private float pitch;
+    
+    
     
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         animator = GetComponent<Animator>();
         Cursor.lockState = CursorLockMode.Locked;
+        rb.freezeRotation = true;
         playerWeapon = transform.GetChild(3).GetComponent<PlayerWeapon>();
     }
 
     void Update()
     {
-        float inputX = Input.GetAxisRaw("Horizontal");
+        Look();
+        /*float inputX = Input.GetAxisRaw("Horizontal");
         float inputZ = Input.GetAxisRaw("Vertical");
-        rb.linearVelocity = new Vector3(inputX, 0,inputZ) * speed;
+        rb.linearVelocity = new Vector3(inputX, 0,inputZ) * speed;*/
         
         if (Input.GetButtonDown("Fire2") && !parry)
         {
@@ -41,6 +53,16 @@ public class PlayerController : MonoBehaviour
             parryed = false;
             StopCoroutine("ParryedDuration");
         }
+    }
+    
+    private void FixedUpdate()
+    {
+        Move();
+    }
+    
+    private void LateUpdate()
+    {
+        PositionCamera();
     }
 
     IEnumerator Parry()
@@ -67,6 +89,46 @@ public class PlayerController : MonoBehaviour
         parryed = true;
         StartCoroutine(ParryedDuration());
     }
+    
+    void Look()
+    {
+        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+        yaw += mouseDelta.x * mouseSensitivity;
+        pitch -= mouseDelta.y * mouseSensitivity;
+        pitch = Mathf.Clamp(pitch, -40f, 70f);
+        
+        transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+    }
+    
+    Vector3 GetMoveInput()
+    {
+        var kb = Keyboard.current;
 
-
+        float x = 0f, z = 0f;
+        if (kb.wKey.isPressed) z += 1f;
+        if (kb.sKey.isPressed) z -= 1f;
+        if (kb.dKey.isPressed) x += 1f;
+        if (kb.aKey.isPressed) x -= 1f;
+        return new Vector3(x, 0f, z).normalized;
+    }
+    
+    void PositionCamera()
+    {
+        Quaternion camRotation = Quaternion.Euler(pitch, yaw, 0f);
+        Vector3 focusPoint = transform.position + Vector3.up * cameraHeight;
+        
+        cam.position = focusPoint - camRotation* Vector3.forward * cameraDistance;
+        cam.rotation = camRotation;
+    }
+    
+    void Move()
+    {
+        Vector3 input = GetMoveInput();
+        Vector3 moveDir = transform.forward * input.z + transform.right * input.x;
+        
+        Vector3 velocity = moveDir * speed;
+        velocity.y = rb.linearVelocity.y;
+        rb.linearVelocity = velocity;
+    }
+    
 }

@@ -27,7 +27,7 @@ public class CameraController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Look();
+        //Look();
     }
 
     private void FixedUpdate()
@@ -37,11 +37,12 @@ public class CameraController : MonoBehaviour
 
     private void LateUpdate()
     {
-        PositionCamera();
+        //PositionCamera();
     }
 
-    void Look()
+    public void Look()
     {
+        Debug.Log("Looking");
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
         yaw += mouseDelta.x * mouseSensitivity;
         pitch -= mouseDelta.y * mouseSensitivity;
@@ -62,8 +63,9 @@ public class CameraController : MonoBehaviour
         return new Vector3(x, 0f, z).normalized;
     }*/
 
-    void PositionCamera()
+    public void PositionCamera()
     {
+        Debug.Log("Positioning");
         Quaternion camRotation = Quaternion.Euler(pitch, yaw, 0f);
         Vector3 focusPoint = transform.parent.position + Vector3.up * cameraHeight;
         
