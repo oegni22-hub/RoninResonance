@@ -11,9 +11,13 @@ public class PlayerController : MonoBehaviour
     private Rigidbody rb;
     private Animator animator;
     private bool parry = false;
-    private bool parryed = false;
+    [SerializeField] private bool parryed = false;
     private PlayerWeapon  playerWeapon;
     [SerializeField] private float tParryed;
+    private int comboParry;
+    [SerializeField] private float durationParryCombo;
+    private float timeCombo;
+    private bool parryCombo = false;
     
     public Transform cam;
     
@@ -49,9 +53,17 @@ public class PlayerController : MonoBehaviour
 
         if (parryed && Input.GetButtonDown("Fire1"))
         {
-            animator.SetTrigger("Attack");
+            animator.SetBool("Attack", true);
             parryed = false;
             StopCoroutine("ParryedDuration");
+            comboParry++;
+            StartCoroutine(ComboParryDuration());
+        }
+
+        if (comboParry < 2 && parryCombo == true && timeCombo < durationParryCombo/2)
+        {
+            comboParry++;
+            timeCombo = 0;
         }
     }
     
@@ -82,6 +94,19 @@ public class PlayerController : MonoBehaviour
             yield return null;
         }
         parryed = false;
+    }
+
+    IEnumerator ComboParryDuration()
+    {
+        parryCombo = true;
+        while (timeCombo < durationParryCombo)
+        {
+            timeCombo += Time.deltaTime;
+            yield return null;
+        }
+        parryCombo = false;
+        animator.SetBool("Attack", false);
+        comboParry = 0;
     }
 
     public void ParryedTrue()
