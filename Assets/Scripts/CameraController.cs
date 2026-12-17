@@ -65,7 +65,7 @@ public class CameraController : MonoBehaviour
     void PositionCamera()
     {
         Quaternion camRotation = Quaternion.Euler(pitch, yaw, 0f);
-        Vector3 focusPoint = transform.position + Vector3.up * cameraHeight;
+        Vector3 focusPoint = transform.parent.position + Vector3.up * cameraHeight;
         
         transform.position = focusPoint - camRotation * Vector3.forward * cameraDistance;
         transform.rotation = camRotation;
