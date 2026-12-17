@@ -483,7 +483,7 @@ PrefabInstance:
       objectReference: {fileID: 384022851}
     - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       propertyPath: tParryed
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       propertyPath: m_Enabled
@@ -491,7 +491,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       propertyPath: durationParryCombo
-      value: 0.8
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9134419461832390199, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       propertyPath: m_Name

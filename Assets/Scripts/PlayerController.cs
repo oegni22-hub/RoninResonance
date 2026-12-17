@@ -57,10 +57,11 @@ public class PlayerController : MonoBehaviour
             parryed = false;
             StopCoroutine("ParryedDuration");
             comboParry++;
+            parryCombo = true;
             StartCoroutine(ComboParryDuration());
         }
 
-        if (comboParry < 2 && parryCombo == true && timeCombo < durationParryCombo/2)
+        if (comboParry < 2 && parryCombo == true && timeCombo > durationParryCombo/2)
         {
             comboParry++;
             timeCombo = 0;
@@ -93,12 +94,12 @@ public class PlayerController : MonoBehaviour
         {
             yield return null;
         }
+        tParryed = 0;
         parryed = false;
     }
 
     IEnumerator ComboParryDuration()
     {
-        parryCombo = true;
         while (timeCombo < durationParryCombo)
         {
             timeCombo += Time.deltaTime;
