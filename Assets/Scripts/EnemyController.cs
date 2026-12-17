@@ -67,8 +67,8 @@ public class EnemyController : MonoBehaviour
         {
             if (parry)
             {
-                Debug.Log("Dentro Parry");
                 animator.SetBool("Parry", true);
+                player.GetComponent<PlayerController>().ParryedTrue();
             }
             yield return null;
         }

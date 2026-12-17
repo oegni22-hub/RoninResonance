@@ -11,7 +11,9 @@ public class PlayerController : MonoBehaviour
     private Rigidbody rb;
     private Animator animator;
     private bool parry = false;
+    private bool parryed = false;
     private PlayerWeapon  playerWeapon;
+    [SerializeField] private float tParryed;
     
     
     void Start()
@@ -27,12 +29,17 @@ public class PlayerController : MonoBehaviour
         float inputX = Input.GetAxisRaw("Horizontal");
         float inputZ = Input.GetAxisRaw("Vertical");
         rb.linearVelocity = new Vector3(inputX, 0,inputZ) * speed;
-        //rb.linearVelocity = new Vector3(0,0,inputY) * speed;
-        //rb.linearVelocityY = speed *  inputY;
         
-        if (Input.GetButtonDown("Fire1") && !parry)
+        if (Input.GetButtonDown("Fire2") && !parry)
         {
             StartCoroutine(Parry());
+        }
+
+        if (parryed && Input.GetButtonDown("Fire1"))
+        {
+            animator.SetTrigger("Attack");
+            parryed = false;
+            StopCoroutine("ParryedDuration");
         }
     }
 
@@ -44,6 +51,21 @@ public class PlayerController : MonoBehaviour
         yield return new WaitForSeconds(0.2f);
         parry = false;
         playerWeapon.ParryFalse();
+    }
+
+    IEnumerator ParryedDuration()
+    {
+        for (float i = 0; i < tParryed; i += Time.deltaTime)
+        {
+            yield return null;
+        }
+        parryed = false;
+    }
+
+    public void ParryedTrue()
+    {
+        parryed = true;
+        StartCoroutine(ParryedDuration());
     }
 
 
