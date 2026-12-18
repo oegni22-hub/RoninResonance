@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Workspace" id="{01455cbe-0687-46cb-bc2a-a3336d14084b}">
+		<property name="builtBanksOutputDirectory">
+			<value>../../../../../Documents/GitHub/RoninResonance/FMOD</value>
+		</property>
+		<relationship name="masterEventFolder">
+			<destination>{d4fbe31d-c22a-40a2-a669-5cec1ed9a493}</destination>
+		</relationship>
+		<relationship name="masterTagFolder">
+			<destination>{bfb16495-0a3c-4516-a311-80d1a6d66d84}</destination>
+		</relationship>
+		<relationship name="masterEffectPresetFolder">
+			<destination>{e63521b8-7afc-4401-a785-5d61c86f4cc9}</destination>
+		</relationship>
+		<relationship name="masterParameterPresetFolder">
+			<destination>{22504c6f-5273-4d76-ba17-9abe0426d637}</destination>
+		</relationship>
+		<relationship name="masterBankFolder">
+			<destination>{eb4fd0b2-5e05-4ca7-b366-0df6baadf44a}</destination>
+		</relationship>
+		<relationship name="masterSandboxFolder">
+			<destination>{6256f5b9-4134-4f0e-87c5-dec73718a009}</destination>
+		</relationship>
+		<relationship name="masterAssetFolder">
+			<destination>{6f55d843-096a-42ef-8351-58e214472f6f}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{151a6baa-ca6c-43a8-bfcc-f2ffc31dac53}</destination>
+		</relationship>
+		<relationship name="profilerSessionFolder">
+			<destination>{98e504d1-1548-4b84-87b6-d9538edf44c3}</destination>
+		</relationship>
+		<relationship name="platforms">
+			<destination>{c7bd125f-1c64-4a89-8e3b-edff68d12290}</destination>
+		</relationship>
+	</object>
+</objects>
