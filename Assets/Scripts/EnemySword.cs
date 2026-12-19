@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class EnemySword : MonoBehaviour
 {
+    [SerializeField] private int damage;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -12,5 +13,14 @@ public class EnemySword : MonoBehaviour
     void Update()
     {
         
+    }
+
+
+    void OnTriggerEnter (Collider col)
+    {
+        if (col.gameObject.tag == "Player")
+        {
+            col.transform.GetComponent<PlayerController>().TakeDamage(damage);
+        }
     }
 }

@@ -384,7 +384,7 @@ MonoBehaviour:
   distanceToAttackMin: 2
   speed: 3
   canAttack: 0
-  life: 0
+  life: 10
   attackCoolDown: 3
   attackDuration: 0.2
   parry: 0
@@ -482,6 +482,10 @@ PrefabInstance:
       propertyPath: cam
       value: 
       objectReference: {fileID: 384022851}
+    - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: life
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       propertyPath: tParryed
       value: 1
@@ -637,7 +641,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c99d0d5fbb727774ca2a62415c87f1ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeapon
-  damage: 0
+  damage: 3
 --- !u!1 &655535625
 GameObject:
   m_ObjectHideFlags: 0
@@ -1423,6 +1427,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b968ce9bd44c8b4dae74f42f2cae8f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySword
+  damage: 3
 --- !u!1 &2115046892
 GameObject:
   m_ObjectHideFlags: 0

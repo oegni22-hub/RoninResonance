@@ -40,8 +40,8 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         if (isDead)
-        {
-            return;
+        { 
+            Time.timeScale = 0;
         }
         Look();
         
@@ -99,7 +99,7 @@ public class PlayerController : MonoBehaviour
     }
     
     //Recivir daño
-    private void TakeDamage(int _damage)
+    public void TakeDamage(int _damage)
     {
         life -= _damage;
         if (life <= 0)

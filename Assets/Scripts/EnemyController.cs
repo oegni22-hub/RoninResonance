@@ -42,6 +42,8 @@ public class EnemyController : MonoBehaviour
             return;
             StopAllCoroutines();
         }
+        
+        //Segueix al player
         distance = Vector3.Distance(player.position, transform.position);
         if (following && distance > distanceToAttackMin)
         {
@@ -49,12 +51,14 @@ public class EnemyController : MonoBehaviour
             rb.linearVelocity = transform.forward * speed;
         } 
         
+        //Ataca si toca
         if (canAttack && distance < distanceToAttackMax)
         {
             StartCoroutine(PreAttack());
         }
     }
 
+    //Posició a l'espera de l'atac
     private IEnumerator PreAttack()
     {
         animator.SetTrigger("PreAttack");
@@ -65,12 +69,14 @@ public class EnemyController : MonoBehaviour
         StartCoroutine(Attack());
     }
 
+    //Ataca
     private IEnumerator Attack()
     {
         canAttack = false;
         following = false;
-        //Animación ataque
         animator.SetTrigger("Attack");
+        
+        //S'espera per veure si li fan parry per fer la següent animació
         for (float i = 0; i < attackDuration; i += Time.deltaTime)
         {
             if (parry)
