@@ -4,18 +4,12 @@ public class DetectionArea : MonoBehaviour
 {
     private EnemyController enemy;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         enemy = transform.parent.GetComponent<EnemyController>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    //Avisa al enemy para que inicie el seguimiento del player
     void OnTriggerEnter(Collider col)
     {
         if (col.tag == "Player")

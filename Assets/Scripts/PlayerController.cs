@@ -7,6 +7,10 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField]
     private float speed;
+    [SerializeField] 
+    private int life;
+    
+    private bool isDead;
     
     private Rigidbody rb;
     private Animator animator;
@@ -24,8 +28,6 @@ public class PlayerController : MonoBehaviour
     private float yaw;
     private float pitch;
     
-    
-    
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -37,6 +39,10 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (isDead)
+        {
+            return;
+        }
         Look();
         
         //Parry
@@ -68,6 +74,7 @@ public class PlayerController : MonoBehaviour
     {
         animator.SetTrigger("Parry");
         parry = true;
+        //Si las dos armas coinciden en el momento correcto se informan entre si y lo devuelven
         playerWeapon.ParryTrue();
         yield return new WaitForSeconds(0.2f);
         parry = false;
@@ -76,6 +83,7 @@ public class PlayerController : MonoBehaviour
 
     IEnumerator ParryedDuration()
     {
+        //Mientras dura el temporizador se puede hacer el contraataque, una vez acaba se desactiva
         for (float i = 0; i < tParryed; i += Time.deltaTime)
         {
             yield return null;
@@ -83,11 +91,21 @@ public class PlayerController : MonoBehaviour
         parryed = false;
     }
 
-    //Si el enemigo confirma el parry se mantiene la posivilidad de atacar durante un tiempo
+    //Si el enemigo confirma, el parry se mantiene la posivilidad de atacar durante un tiempo
     public void ParryedTrue()
     {
         parryed = true;
         StartCoroutine(ParryedDuration());
+    }
+    
+    //Recivir daño
+    private void TakeDamage(int _damage)
+    {
+        life -= _damage;
+        if (life <= 0)
+        {
+            isDead = true;
+        }
     }
     
     void Look()

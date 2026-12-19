@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class PlayerWeapon : MonoBehaviour
 {
-    [SerializeField]private bool parry = false;
+    private bool parry = false;
+    private bool attacking = false;
+    [SerializeField]private int damage;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,6 +24,11 @@ public class PlayerWeapon : MonoBehaviour
             col.transform.parent.GetComponent<EnemyController>().parry = true;
             parry = false;
         }
+
+        if (col.tag == "Enemy" && attacking)
+        {
+            col.GetComponent<EnemyController>().TakeDamage(damage);
+        }
     }
 
     public void ParryTrue()
@@ -32,5 +39,14 @@ public class PlayerWeapon : MonoBehaviour
     public void ParryFalse()
     {
         parry = false;
+    }
+
+    public void AttackingTrue()
+    {
+        attacking = true;
+    }
+    public void AttackingFalse()
+    {
+        attacking = false;
     }
 }

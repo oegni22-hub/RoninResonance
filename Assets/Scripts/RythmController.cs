@@ -26,11 +26,6 @@ public class RythmController : MonoBehaviour
         ChangeSongState(SongStates.parte1);
     }
 
-    void Update()
-    {
-
-    }
-
     void ChangeSongState(SongStates newSongState)
     {
         switch (SongState)

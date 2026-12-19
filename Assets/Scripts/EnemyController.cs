@@ -14,6 +14,10 @@ public class EnemyController : MonoBehaviour
     private Animator animator;
     [SerializeField] 
     private bool canAttack = true;
+    private bool isDead = false;
+
+    [SerializeField] 
+    private int life;
 
     [SerializeField] 
     private float attackCoolDown;
@@ -33,7 +37,11 @@ public class EnemyController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (isDead)
+        {
+            return;
+            StopAllCoroutines();
+        }
         distance = Vector3.Distance(player.position, transform.position);
         if (following && distance > distanceToAttackMin)
         {
@@ -77,6 +85,16 @@ public class EnemyController : MonoBehaviour
         animator.SetBool("Parry", false);
         parry = false;
         canAttack = true;
+    }
+
+    public void TakeDamage(int _damage)
+    {
+        life -= _damage;
+        if (life <= 0)
+        {
+            isDead = true;
+            Destroy(this.gameObject, 1f);
+        }
     }
     
     public void SetPlayer(Transform _player)
