@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Workspace" id="{01455cbe-0687-46cb-bc2a-a3336d14084b}">
 		<property name="builtBanksOutputDirectory">
-			<value>../../../../../Documents/GitHub/RoninResonance/FMOD</value>
+			<value>.</value>
 		</property>
 		<relationship name="masterEventFolder">
 			<destination>{d4fbe31d-c22a-40a2-a669-5cec1ed9a493}</destination>

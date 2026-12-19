@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{2e03fe97-11d7-49be-84ee-baa3e44377ad}">
+		<property name="assetPath">
+			<value>Hey para FMOD.wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>34.961088435374151</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{6f55d843-096a-42ef-8351-58e214472f6f}</destination>
+		</relationship>
+	</object>
+</objects>
