@@ -42,9 +42,6 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         Look();
-        /*float inputX = Input.GetAxisRaw("Horizontal");
-        float inputZ = Input.GetAxisRaw("Vertical");
-        rb.linearVelocity = new Vector3(inputX, 0,inputZ) * speed;*/
         
         if (Input.GetButtonDown("Fire2") && !parry)
         {
