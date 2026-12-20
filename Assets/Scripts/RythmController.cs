@@ -19,6 +19,7 @@ public class RythmController : MonoBehaviour
     
     void Start()
     {
+        
         if (instance == null)
         {
             instance = this;
@@ -47,6 +48,7 @@ public class RythmController : MonoBehaviour
 
     IEnumerator Parte1()
     {
+        AudioManager.instance.PlayMusic(musicSFX);
         first = true;
         for (int i = 0; i < 14; i++)
         {
@@ -54,7 +56,6 @@ public class RythmController : MonoBehaviour
             if(!first)
             {
                 yield return new WaitForSeconds(dNegra / 2 - tAttack);
-                AudioManager.instance.PlayMusic(musicSFX);
             }
             first = false;
             attackWindow = true;
