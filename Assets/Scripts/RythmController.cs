@@ -4,6 +4,9 @@ using UnityEngine.Rendering;
 
 public class RythmController : MonoBehaviour
 {
+    //la he puesto como global 
+    private bool first;
+    
     public static RythmController instance;
     enum SongStates { parte1, parte2 }
 
@@ -44,7 +47,7 @@ public class RythmController : MonoBehaviour
 
     IEnumerator Parte1()
     {
-        bool first = true;
+        first = true;
         for (int i = 0; i < 14; i++)
         {
             //Espacio entre ultima corchera y primera negra solo en bucle
