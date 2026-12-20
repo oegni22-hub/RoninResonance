@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -9,8 +10,13 @@ public class PlayerController : MonoBehaviour
     private float speed;
     [SerializeField] 
     private int life;
+    [SerializeField] 
+    private int maxLife;
     [SerializeField]
     private int damage;
+    
+    [SerializeField]
+    private Image lifeBar;
     
     private bool isDead;
     
@@ -107,6 +113,7 @@ public class PlayerController : MonoBehaviour
     public void TakeDamage(int _damage)
     {
         life -= _damage;
+        UpdateLifeBar();
         if (life <= 0)
         {
             isDead = true;
@@ -157,6 +164,11 @@ public class PlayerController : MonoBehaviour
         Vector3 velocity = moveDir * speed;
         velocity.y = rb.linearVelocity.y;
         rb.linearVelocity = velocity;
+    }
+    
+    public void UpdateLifeBar()
+    {
+        lifeBar.fillAmount = life/maxLife;
     }
     
 }

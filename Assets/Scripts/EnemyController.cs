@@ -69,6 +69,7 @@ public class EnemyController : MonoBehaviour
             yield return null;
         }
         StartCoroutine(Attack());
+        //yield return null;
     }
 
     //Ataca
