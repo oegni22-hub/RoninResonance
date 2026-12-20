@@ -59,7 +59,7 @@ public class PlayerController : MonoBehaviour
         if (parryed && Input.GetButtonDown("Fire1"))
         {
             animator.SetTrigger("Attack");
-            enemy.GetComponent<EnemyController>().TakeDamage(damage);
+            enemy.gameObject.GetComponentInParent<EnemyController>().TakeDamage(damage);
             parryed = false;
             StopCoroutine("ParryedDuration");
         }
