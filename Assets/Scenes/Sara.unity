@@ -1263,6 +1263,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RythmController
   attackWindow: 0
+  musicSFX: {fileID: 8300000, guid: b7ef8bb57b6ba6a4e824d32d21692e3d, type: 3}
 --- !u!4 &1587651948
 Transform:
   m_ObjectHideFlags: 0

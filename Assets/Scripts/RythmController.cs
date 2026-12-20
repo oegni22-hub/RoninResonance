@@ -11,6 +11,8 @@ public class RythmController : MonoBehaviour
     public bool attackWindow = false; 
     private float tAttack = 0.06f;
     private float dNegra = 0.6f;
+
+    [SerializeField] private AudioClip musicSFX;
     
     void Start()
     {
@@ -49,6 +51,7 @@ public class RythmController : MonoBehaviour
             if(!first)
             {
                 yield return new WaitForSeconds(dNegra / 2 - tAttack);
+                AudioManager.instance.PlayMusic(musicSFX);
             }
             first = false;
             attackWindow = true;
