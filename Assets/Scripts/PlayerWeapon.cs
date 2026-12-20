@@ -4,7 +4,8 @@ public class PlayerWeapon : MonoBehaviour
 {
     private bool parry = false;
     private bool attacking = false;
-    [SerializeField]private int damage;
+
+    private GameObject enemyParryed;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,14 +23,21 @@ public class PlayerWeapon : MonoBehaviour
         if (col.tag == "Weapon" && parry)
         {
             col.transform.parent.GetComponent<EnemyController>().parry = true;
+            enemyParryed = col.gameObject;
+            transform.parent.GetComponent<PlayerController>().SetEnemy(enemyParryed);
             parry = false;
         }
-
-        if (col.tag == "Enemy" && attacking)
-        {
-            col.GetComponent<EnemyController>().TakeDamage(damage);
-        }
+        
     }
+
+    /*private void OnCollisionEnter(Collision col)
+    {
+        if (col.gameObject.tag == "Enemy" && attacking)
+        {
+            col.gameObject.GetComponent<EnemyController>().TakeDamage(damage);
+        }
+    }*/
+
 
     public void ParryTrue()
     {

@@ -9,6 +9,8 @@ public class PlayerController : MonoBehaviour
     private float speed;
     [SerializeField] 
     private int life;
+    [SerializeField]
+    private int damage;
     
     private bool isDead;
     
@@ -18,6 +20,8 @@ public class PlayerController : MonoBehaviour
     private bool parryed = false;
     private PlayerWeapon  playerWeapon;
     [SerializeField] private float tParryed;
+
+    private GameObject enemy;
     
     public Transform cam;
     
@@ -55,6 +59,7 @@ public class PlayerController : MonoBehaviour
         if (parryed && Input.GetButtonDown("Fire1"))
         {
             animator.SetTrigger("Attack");
+            enemy.GetComponent<EnemyController>().TakeDamage(damage);
             parryed = false;
             StopCoroutine("ParryedDuration");
         }
@@ -107,6 +112,11 @@ public class PlayerController : MonoBehaviour
             isDead = true;
         }
     }
+    public void SetEnemy(GameObject _enemy)
+    {
+        enemy = _enemy;
+    }
+
     
     void Look()
     {
