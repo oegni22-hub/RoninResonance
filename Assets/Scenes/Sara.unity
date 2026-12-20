@@ -1375,7 +1375,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RythmController
   attackWindow: 0
-  musicSFX: {fileID: 8300000, guid: b7ef8bb57b6ba6a4e824d32d21692e3d, type: 3}
+  musicSFX: {fileID: 8300000, guid: 52f08f11804187e4ea8bff5bfbe78a10, type: 3}
   indicador: {fileID: 249735365}
 --- !u!4 &1587651948
 Transform:
