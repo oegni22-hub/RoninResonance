@@ -4,7 +4,6 @@ using UnityEngine.Rendering;
 
 public class RythmController : MonoBehaviour
 {
-    //la he puesto como global 
     private bool first;
     
     public static RythmController instance;
@@ -13,9 +12,10 @@ public class RythmController : MonoBehaviour
     private SongStates SongState;
     public bool attackWindow = false; 
     private float tAttack = 0.06f;
-    private float dNegra = 0.6f;
+    private float dNegra = 0.6061f;
 
     [SerializeField] private AudioClip musicSFX;
+    [SerializeField] private GameObject indicador;
     
     void Start()
     {
@@ -29,7 +29,19 @@ public class RythmController : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        ChangeSongState(SongStates.parte1);
+        ChangeSongState(SongStates.parte2);
+    }
+
+    void Update()
+    {
+        if (attackWindow)
+        {
+            indicador.SetActive(true);
+        }
+        else
+        {
+            indicador.SetActive(false);
+        }
     }
 
     void ChangeSongState(SongStates newSongState)
@@ -40,6 +52,7 @@ public class RythmController : MonoBehaviour
                 StartCoroutine(Parte1());
                 break;
             case SongStates.parte2:
+                StartCoroutine(Parte2());
                 break;
             default:
                 break;
@@ -55,7 +68,7 @@ public class RythmController : MonoBehaviour
             //Espacio entre ultima corchera y primera negra solo en bucle
             if(!first)
             {
-                yield return new WaitForSeconds(dNegra / 2 - tAttack);
+                yield return new WaitForSeconds(dNegra - tAttack);
             }
             first = false;
             attackWindow = true;
@@ -70,7 +83,8 @@ public class RythmController : MonoBehaviour
             yield return new WaitForSeconds(tAttack);
             attackWindow = false;
 
-            for (int pepe = 0; pepe < 4; pepe++)
+            yield return new WaitForSeconds(dNegra);
+            for (int pepe = 0; pepe < 3; pepe++)
             {
                 //Espacio entre corchera y siguiente corchera
                 yield return new WaitForSeconds((dNegra/2) - tAttack);
@@ -81,4 +95,34 @@ public class RythmController : MonoBehaviour
             }
         }
     }
+
+    IEnumerator Parte2()
+    {
+        for (int t = 0; t < 13; t++)
+        {
+            attackWindow = true;
+            yield return new WaitForSeconds(tAttack);
+            attackWindow = false;
+            yield return new WaitForSeconds(dNegra + dNegra/2 - tAttack);
+        
+            attackWindow = true;
+            yield return new WaitForSeconds(tAttack);
+            attackWindow = false;
+            yield return new WaitForSeconds(dNegra/2 - tAttack);
+        
+            attackWindow = true;
+            yield return new WaitForSeconds(tAttack);
+            attackWindow = false;
+            yield return new WaitForSeconds(dNegra / 2 + dNegra / 2 - tAttack);
+
+            for (int i = 0; i < 2; i++)
+            {
+                attackWindow = true;
+                yield return new WaitForSeconds(tAttack);
+                attackWindow = false;
+                yield return new WaitForSeconds(dNegra / 2 - tAttack);
+            }
+        }
+    }
+        
 }

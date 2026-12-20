@@ -32,7 +32,6 @@ public class AudioManager : MonoBehaviour
     
     public void PlayMusic(AudioClip _clip, bool _fade = false, float _fadeDuration = 1)
     {
-        Debug.Log("inicio");
         if (_fade == true)
         {
             if (musicSource.isPlaying)

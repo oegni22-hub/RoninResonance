@@ -25,6 +25,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] 
     private float attackDuration;
     public bool parry;
+
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -56,6 +57,7 @@ public class EnemyController : MonoBehaviour
         {
             StartCoroutine(PreAttack());
         }
+        
     }
 
     //Posició a l'espera de l'atac
