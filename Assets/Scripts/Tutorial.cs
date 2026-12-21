@@ -22,6 +22,14 @@ public class Tutorial : MonoBehaviour
         rythmController = GameObject.Find("RythmController").GetComponent<RythmController>();
         tutorialCanvas.transform.GetChild(1).GetComponent<Button>().Select();
     }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Application.Quit();
+        }
+    }
     
     public void StartButton()
     {
