@@ -15,6 +15,9 @@ public class EnemyController : MonoBehaviour
     [SerializeField] 
     private bool canAttack = true;
     private bool isDead = false;
+    
+    //audio
+    [SerializeField] private AudioClip DeathSFX;
 
     [SerializeField] 
     private int life;
@@ -40,8 +43,9 @@ public class EnemyController : MonoBehaviour
     {
         if (isDead)
         {
-            return;
             StopAllCoroutines();
+            //el return estaba antes de "StopAllCoroutines();" y no se ejecutaba antes.
+            return;
         }
         
         //Segueix al player
@@ -102,6 +106,7 @@ public class EnemyController : MonoBehaviour
         if (life <= 0)
         {
             isDead = true;
+            AudioManager.instance.PlaySfx(DeathSFX);
             Destroy(this.gameObject, 1f);
         }
     }

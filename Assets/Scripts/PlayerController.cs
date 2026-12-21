@@ -15,16 +15,18 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private int damage;
     
-    [SerializeField]
-    private Image lifeBar;
+    //[SerializeField] private Image lifeBar;
     
     private bool isDead;
+    
+    //calavera
+    [SerializeField] private GameObject calavera;
     
     private Rigidbody rb;
     private Animator animator;
     private bool parry = false;
     private bool parryed = false;
-    private PlayerWeapon  playerWeapon;
+    [SerializeField] PlayerWeapon  playerWeapon;
     [SerializeField] private float tParryed;
 
     private GameObject enemy;
@@ -38,13 +40,17 @@ public class PlayerController : MonoBehaviour
     private float yaw;
     private float pitch;
     
+    //audios
+    [SerializeField] private AudioClip ParrySFX;
+    [SerializeField] private AudioClip DeathSFX;
+    //[SerializeField] private AudioClip contraSFX;
+    
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         animator = GetComponent<Animator>();
         Cursor.lockState = CursorLockMode.Locked;
         rb.freezeRotation = true;
-        playerWeapon = transform.GetChild(3).GetComponent<PlayerWeapon>();
     }
 
     void Update()
@@ -86,6 +92,7 @@ public class PlayerController : MonoBehaviour
         animator.SetTrigger("Parry");
         parry = true;
         //Si las dos armas coinciden en el momento correcto se informan entre si y lo devuelven
+        AudioManager.instance.PlaySfx(ParrySFX);
         playerWeapon.ParryTrue();
         yield return new WaitForSeconds(0.2f);
         parry = false;
@@ -97,6 +104,7 @@ public class PlayerController : MonoBehaviour
         //Mientras dura el temporizador se puede hacer el contraataque, una vez acaba se desactiva
         for (float i = 0; i < tParryed; i += Time.deltaTime)
         {
+            //AudioManager.instance.PlaySfx(contraSFX);
             yield return null;
         }
         parryed = false;
@@ -109,14 +117,18 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(ParryedDuration());
     }
     
-    //Recivir daño
+    //Recibir daño
     public void TakeDamage(int _damage)
     {
         life -= _damage;
-        UpdateLifeBar();
+        //UpdateLifeBar();
         if (life <= 0)
         {
             isDead = true;
+            AudioManager.instance.PlaySfx(DeathSFX);
+            //calavera que indica muerte
+            animator.SetBool("isDead", true);
+            calavera.SetActive(true);
         }
     }
     public void SetEnemy(GameObject _enemy)
@@ -166,9 +178,9 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = velocity;
     }
     
-    public void UpdateLifeBar()
+    /*public void UpdateLifeBar()
     {
         lifeBar.fillAmount = life/maxLife;
-    }
+    }*/
     
 }

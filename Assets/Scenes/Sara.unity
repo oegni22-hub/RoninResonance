@@ -384,6 +384,7 @@ MonoBehaviour:
   distanceToAttackMin: 2
   speed: 3
   canAttack: 0
+  DeathSFX: {fileID: 8300000, guid: 3a5b7d4884eafdd428479333eb278ed2, type: 3}
   life: 1
   attackCoolDown: 3
   attackDuration: 0.2
@@ -591,6 +592,22 @@ PrefabInstance:
       value: 2.17
       objectReference: {fileID: 0}
     - target: {fileID: 7832736543070853696, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: m_Size.x
+      value: 2.92
+      objectReference: {fileID: 0}
+    - target: {fileID: 7832736543070853696, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: m_Size.y
+      value: 2.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 7832736543070853696, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: m_Size.z
+      value: 1.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 7832736543070853696, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: m_Center.x
+      value: 0.2728993
+      objectReference: {fileID: 0}
+    - target: {fileID: 7832736543070853696, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
@@ -604,16 +621,40 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       propertyPath: damage
-      value: 3
+      value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: maxLife
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: DeathSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 3a5b7d4884eafdd428479333eb278ed2, type: 3}
+    - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: ParrySFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 884f181ccd2340143918a80b2bb75da0, type: 3}
+    - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: calavera
+      value: 
+      objectReference: {fileID: 722065644}
     - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       propertyPath: tParryed
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: contraSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 306371e1668c8d14f95c9ef6a5a891b1, type: 3}
+    - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      propertyPath: playerWeapon
+      value: 
+      objectReference: {fileID: 384022858}
     - target: {fileID: 8198636537233290725, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       propertyPath: durationParryCombo
       value: 1
@@ -631,6 +672,9 @@ PrefabInstance:
     - {fileID: 4232172777798120672, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2453044350817796281, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 722065645}
     - targetCorrespondingSourceObject: {fileID: 2453044350817796281, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1462683154}
@@ -888,6 +932,98 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &722065644
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 722065645}
+  - component: {fileID: 722065646}
+  m_Layer: 0
+  m_Name: calaveraPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &722065645
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722065644}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.04, y: 2.1, z: 0.04}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 384022853}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &722065646
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722065644}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: e46673cf1b1d4984988c0bc579ced3d4, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 3.6, y: 3.6}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &926280813 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9134419461832390199, guid: 0eefb31bebbe130478724ad55ab04476, type: 3}
