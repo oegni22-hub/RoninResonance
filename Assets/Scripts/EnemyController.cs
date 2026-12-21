@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
-    private Transform player;
+    private Transform player = null;
     private bool following;
     private Rigidbody rb;
     private float distance;
@@ -29,6 +29,8 @@ public class EnemyController : MonoBehaviour
     private float attackDuration;
     public bool parry;
 
+    [SerializeField] private SpriteRenderer guardia;
+
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -36,6 +38,8 @@ public class EnemyController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         animator = GetComponent<Animator>();
         canAttack = true;
+        following = false;
+        distance = distanceToAttackMax + 1;
     }
 
     // Update is called once per frame
@@ -49,7 +53,11 @@ public class EnemyController : MonoBehaviour
         }
         
         //Segueix al player
-        distance = Vector3.Distance(player.position, transform.position);
+        if (following && player)
+        {
+            distance = Vector3.Distance(player.position, transform.position);
+        }
+        
         if (following && distance > distanceToAttackMin)
         {
             transform.LookAt(player);
@@ -90,6 +98,7 @@ public class EnemyController : MonoBehaviour
             {
                 animator.SetBool("Parry", true);
                 player.GetComponent<PlayerController>().ParryedTrue();
+                StartCoroutine(GuardiaCoolDown());
             }
             yield return null;
         }
@@ -98,6 +107,17 @@ public class EnemyController : MonoBehaviour
         animator.SetBool("Parry", false);
         parry = false;
         canAttack = true;
+    }
+
+    IEnumerator GuardiaCoolDown()
+    {
+        guardia.size = new Vector2(0, guardia.size.y);
+        for (float i = 0; i < 2.1667; i += Time.deltaTime)
+        {
+            guardia.size = new Vector2(Mathf.Lerp(0, 1.5f, i/2.1667f), guardia.size.y);
+            yield return null;
+        }
+        guardia.size = new Vector2(1.5f, guardia.size.y);
     }
 
     public void TakeDamage(int _damage)

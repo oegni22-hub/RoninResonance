@@ -18,7 +18,7 @@ public class EnemySword : MonoBehaviour
 
     void OnTriggerEnter (Collider col)
     {
-        if (col.gameObject.tag == "Player")
+        if (col.gameObject.tag == "Player" && transform.parent.gameObject.GetComponent<EnemyController>().parry == false)
         {
             col.transform.GetComponent<PlayerController>().TakeDamage(damage);
         }

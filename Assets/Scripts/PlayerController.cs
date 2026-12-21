@@ -9,15 +9,19 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private float speed;
     [SerializeField] 
-    private int life;
+    private float life;
     [SerializeField] 
-    private int maxLife;
+    private float maxLife;
     [SerializeField]
     private int damage;
-    
-    //[SerializeField] private Image lifeBar;
+
+    [SerializeField]
+    private float parryCoolDown;
     
     private bool isDead;
+    [SerializeField] private Tutorial tutorial;
+    
+    [SerializeField] private Image staminaBar;
     
     //calavera
     [SerializeField] private GameObject calavera;
@@ -49,15 +53,14 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         animator = GetComponent<Animator>();
-        Cursor.lockState = CursorLockMode.Locked;
         rb.freezeRotation = true;
     }
 
     void Update()
     {
         if (isDead)
-        { 
-            Time.timeScale = 0;
+        {
+            return;
         }
         Look();
         
@@ -91,12 +94,24 @@ public class PlayerController : MonoBehaviour
     {
         animator.SetTrigger("Parry");
         parry = true;
+        StartCoroutine(StaminaBar());
         //Si las dos armas coinciden en el momento correcto se informan entre si y lo devuelven
         AudioManager.instance.PlaySfx(ParrySFX);
         playerWeapon.ParryTrue();
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(parryCoolDown);
         parry = false;
         playerWeapon.ParryFalse();
+    }
+
+    IEnumerator StaminaBar()
+    {
+        staminaBar.fillAmount = 0;
+        for (float i = 0; i < parryCoolDown; i += Time.deltaTime)
+        {
+            staminaBar.fillAmount = i / parryCoolDown;
+            yield return null;
+        }
+        staminaBar.fillAmount = 1;
     }
 
     IEnumerator ParryedDuration()
@@ -121,7 +136,7 @@ public class PlayerController : MonoBehaviour
     public void TakeDamage(int _damage)
     {
         life -= _damage;
-        //UpdateLifeBar();
+        tutorial.UpdateLifeBar(life);
         if (life <= 0)
         {
             isDead = true;
@@ -129,6 +144,7 @@ public class PlayerController : MonoBehaviour
             //calavera que indica muerte
             animator.SetBool("isDead", true);
             calavera.SetActive(true);
+            tutorial.GameOver();
         }
     }
     public void SetEnemy(GameObject _enemy)
@@ -177,10 +193,5 @@ public class PlayerController : MonoBehaviour
         velocity.y = rb.linearVelocity.y;
         rb.linearVelocity = velocity;
     }
-    
-    /*public void UpdateLifeBar()
-    {
-        lifeBar.fillAmount = life/maxLife;
-    }*/
     
 }

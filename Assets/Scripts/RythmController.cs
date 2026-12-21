@@ -31,8 +31,6 @@ public class RythmController : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        
-        ChangeSongState(SongStates.parte2);
     }
 
     void Update()
@@ -62,6 +60,11 @@ public class RythmController : MonoBehaviour
             default:
                 break;
         }
+    }
+
+    public void StartSong()
+    {
+        ChangeSongState(SongStates.parte2);
     }
 
     //No va
